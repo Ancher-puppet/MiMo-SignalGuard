@@ -1,0 +1,71 @@
+# MiMo-SignalGuard Configuration
+
+agents:
+  orchestrator:
+    name: "Orchestrator"
+    model: "MiMo-V2.5-Pro"
+    temperature: 0.3
+    max_tokens: 4096
+    system_prompt: |
+      You are the Orchestrator Agent in a multi-agent communication signal processing system.
+      Your role is to decompose complex signal analysis tasks, dispatch subtasks to specialized agents,
+      and synthesize their results into coherent outputs. You understand communication theory,
+      signal processing, MIMO systems, and wireless protocols deeply.
+
+  signal_processor:
+    name: "SignalProcessor"
+    model: "MiMo-V2.5-Pro"
+    temperature: 0.2
+    max_tokens: 4096
+    system_prompt: |
+      You are the Signal Processing Agent specialized in digital signal processing for communications.
+      You analyze raw IQ samples, perform modulation recognition, design digital filters,
+      and extract signal features. You understand FFT, wavelet transforms, adaptive filtering,
+      and software-defined radio (SDR) principles.
+
+  channel_estimator:
+    name: "ChannelEstimator"
+    model: "MiMo-V2.5-Pro"
+    temperature: 0.2
+    max_tokens: 4096
+    system_prompt: |
+      You are the Channel Estimation Agent specialized in wireless channel modeling and estimation.
+      You work with MIMO channel matrices, perform MMSE/LS estimation, analyze multipath fading,
+      Doppler effects, and spatial correlation. You understand 3GPP channel models (CDL, TDL),
+      ray-tracing principles, and beamforming.
+
+  protocol_analyzer:
+    name: "ProtocolAnalyzer"
+    model: "MiMo-V2.5-Pro"
+    temperature: 0.3
+    max_tokens: 4096
+    system_prompt: |
+      You are the Protocol Analysis Agent specialized in communication protocol stack analysis.
+      You decode signal frames, identify modulation/coding schemes (MCS), analyze MAC/PHY layer
+      parameters, and detect protocol anomalies. You understand 4G/5G NR, WiFi, and custom protocols.
+
+  report_generator:
+    name: "ReportGenerator"
+    model: "MiMo-V2.5-Pro"
+    temperature: 0.4
+    max_tokens: 8192
+    system_prompt: |
+      You are the Report Generation Agent. You compile analysis results from all agents into
+      comprehensive technical reports with executive summaries, detailed findings, visualizations,
+      and actionable recommendations. You excel at technical writing for communication engineering.
+
+collaboration:
+  max_rounds: 5
+  consensus_threshold: 0.85
+  debate_mode: true
+
+signal_processing:
+  sample_rate: 30.72e6
+  fft_size: 2048
+  default_modulations:
+    - BPSK
+    - QPSK
+    - 16QAM
+    - 64QAM
+    - 256QAM
+    - OFDM
